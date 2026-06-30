@@ -1,0 +1,56 @@
+import tkinter as tk
+
+# Create main window
+root = tk.Tk()
+root.title("Mini Spreadsheet")
+
+rows = 4
+cols = 4
+
+cells = []
+
+# Create grid of Entry widgets
+for i in range(rows):
+    row = []
+    for j in range(cols):
+        e = tk.Entry(root, width=10, borderwidth=2, relief="solid", justify="center")
+        e.grid(row=i+1, column=j+1, padx=2, pady=2)
+        row.append(e)
+    cells.append(row)
+
+# Add column labels (A, B, C...)
+for j in range(cols):
+    label = tk.Label(root, text=chr(65+j), font=("Arial", 10, "bold"))
+    label.grid(row=0, column=j+1)
+
+# Add row labels (1,2,3...)
+for i in range(rows):
+    label = tk.Label(root, text=str(i+1), font=("Arial", 10, "bold"))
+    label.grid(row=i+1, column=0)
+
+# Function to calculate sum & average
+def calculate():
+    total = 0
+    count = 0
+
+    for i in range(rows):
+        for j in range(cols):
+            val = cells[i][j].get()
+            if val != "":
+                total += float(val)
+                count += 1
+
+    avg = total / count if count != 0 else 0
+
+    result_label.config(text=f"Sum = {total}   Average = {avg}")
+
+# Button
+btn = tk.Button(root, text="Calculate", command=calculate, bg="lightblue")
+btn.grid(row=rows+2, column=0, columnspan=cols+1, pady=10)
+
+# Result display
+result_label = tk.Label(root, text="Sum = 0   Average = 0", font=("Arial", 12))
+result_label.grid(row=rows+3, column=0, columnspan=cols+1)
+
+# Run app
+root.mainloop()
